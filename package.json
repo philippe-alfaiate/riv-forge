@@ -1,0 +1,28 @@
+{
+  "name": "riv-forge",
+  "version": "0.1.0",
+  "description": "Free browser editor for Rive .riv animations, built on riv-forge-lib. Not affiliated with Rive.",
+  "license": "MIT",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "runtime": "node scripts/fetch-runtime.mjs",
+    "runtime:npm": "node scripts/fetch-runtime.mjs --npm",
+    "dev": "node scripts/fetch-runtime.mjs --if-missing && vite",
+    "build": "vite build",
+    "preview": "vite preview --host 127.0.0.1",
+    "check": "svelte-check --tsconfig tsconfig.json --threshold warning"
+  },
+  "devDependencies": {
+    "@rive-app/canvas": "^2.55.1",
+    "@sveltejs/vite-plugin-svelte": "^7.3.2",
+    "svelte": "^5.59.2",
+    "svelte-check": "^4.7.8",
+    "typescript": "~6",
+    "vite": "^8.4.0"
+  },
+  "packageManager": "yarn@4.19.0+sha512.2cb9e5a36f7f11f2bc6ff444830d87368d419e0d83b6a0fb6077d3e6fed0f476c9514dff4ba4d84b049bd34ef32954e550f264ad2fbbfebcba6c89e869530bba",
+  "dependencies": {
+    "riv-forge-lib": "github:philippe-alfaiate/riv-forge-lib#v0.1.1"
+  }
+}

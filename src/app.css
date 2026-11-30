@@ -1,0 +1,121 @@
+:root {
+  --bg: #e7e4dd;
+  --panel: #f7f6f3;
+  --panel-2: #eeece7;
+  --line: #d9d5cc;
+  --hover: #ebe8e1;
+  --text: #24221f;
+  --muted: #7b766c;
+  --sel: #2f6fd6;
+  --sel-bg: #dbe6f8;
+  --key: #d9822b;
+  --key-soft: #f6dcc0;
+  --keyed-bg: #fbeedd;
+  --danger: #b3261e;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --bg: #1d1e21;
+    --panel: #26282c;
+    --panel-2: #2f3237;
+    --line: #3a3d43;
+    --hover: #32353a;
+    --text: #e8e6e1;
+    --muted: #9a968e;
+    --sel: #5b95f0;
+    --sel-bg: #2c3c57;
+    --key: #f0a050;
+    --key-soft: #5a4128;
+    --keyed-bg: #463626;
+    --danger: #f2827a;
+    color-scheme: dark;
+  }
+}
+* {
+  box-sizing: border-box;
+}
+html,
+body {
+  margin: 0;
+  height: 100%;
+  background: var(--bg);
+  color: var(--text);
+  font: 13px/1.35 system-ui, sans-serif;
+}
+button,
+input,
+select {
+  font: inherit;
+  color: inherit;
+}
+button {
+  border: 1px solid var(--line);
+  background: var(--panel-2);
+  border-radius: 5px;
+  padding: 3px 8px;
+  cursor: pointer;
+}
+button:hover:not(:disabled) {
+  background: var(--hover);
+}
+button:disabled {
+  opacity: 0.5;
+  cursor: default;
+}
+button.primary {
+  background: var(--sel);
+  border-color: var(--sel);
+  color: #fff;
+}
+button.danger {
+  color: var(--danger);
+}
+button:focus-visible,
+input:focus-visible,
+select:focus-visible {
+  outline: 2px solid var(--sel);
+  outline-offset: 1px;
+}
+input,
+select {
+  border: 1px solid var(--line);
+  background: var(--panel);
+  border-radius: 4px;
+  padding: 2px 5px;
+}
+input[type="color"] {
+  padding: 0 2px;
+  height: 24px;
+  width: 40px;
+}
+.panel {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  padding: 8px 10px 12px;
+  border-bottom: 1px solid var(--line);
+  min-height: 0;
+  width: 100%;
+}
+.panel header {
+  display: flex;
+  align-items: baseline;
+  gap: 8px;
+}
+.panel h2 {
+  margin: 0;
+  font-size: 13px;
+}
+.muted {
+  color: var(--muted);
+}
+.small {
+  font-size: 11.5px;
+}
+.err {
+  color: var(--danger);
+}
+p {
+  margin: 0;
+}
