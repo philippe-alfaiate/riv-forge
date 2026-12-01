@@ -29,12 +29,12 @@ unsigned scripts.
 |---|---|
 | Layers | groups (pivots other objects hang from), ellipses, rectangles, lines and polygons, with fill and stroke |
 | Canvas | click to select (Alt+click selects the group), drag to move, drag the round handle to rotate, drag a line's square handles to move its points |
-| Inspector | position, rotation, scale, opacity, size, points, colors; with an animation open, ◆ keys a property at the current frame, and changing a keyed property sets its key |
+| Inspector | position, rotation, scale, opacity, size, points, colors with opacity (background included, transparency shown on a checkerboard); with an animation open, ◆ keys a property at the current frame, and changing a keyed property sets its key |
 | Timeline | scrub, play (Space), drag keys to retime, click a key to choose its easing (presets or a cubic-bezier curve with handles) |
 | Effects | **Dashes (unsigned script)** on any stroke: dash, gap and offset, all animatable |
 | States | a state machine whose states play animations; the Entry transition picks the first |
 | Rive preview | the document encoded to `.riv` and played by a real Rive web runtime, on every change |
-| Files | Save / Open project JSON, Export `.riv`, Undo / Redo, autosave in the browser |
+| Files | Save / Open project JSON, Export `.riv`, **Recover from .riv** (a recovery attempt for a lost project: rebuilds it from a `.riv` riv-forge exported), Undo / Redo, autosave in the browser |
 
 **Example: stick man** loads a walk cycle on a road whose center dashes are drawn by an
 unsigned Luau script. The road moves with the planted foot (computed from the leg
@@ -82,6 +82,54 @@ The production build is checked under a sub-path (as GitHub Pages serves it): th
 man loads, the preview plays its state machine with the riv-runtime-kit runtime, and the
 road dashes move. `yarn check` type-checks the app. The `.riv` output itself is tested in
 riv-forge-lib, in both the official and the `none` runtime.
+
+## Roadmap
+
+### Done
+
+| Editor feature | Library item |
+|---|---|
+| [x] Layers: groups, ellipses, rectangles, lines, polygons | Shapes |
+| [x] Canvas: select, move, rotate, edit line points | Shapes |
+| [x] Fill and stroke with opacity, background opacity | Paint, Artboards |
+| [x] Inspector with auto-key | Animation |
+| [x] Timeline: scrub, play, retime keys, easing curve editor | Animation |
+| [x] States panel: animation states, transitions | State machines |
+| [x] Dash effect on strokes (unsigned script), keyable | Scripted effects |
+| [x] Save / Open project JSON, Export `.riv` | Project documents |
+| [x] Recover from `.riv` | Recovery |
+| [x] Live preview in the latest riv-runtime-kit runtime | Tests |
+
+### Needs riv-forge-lib first
+
+Each item follows the
+[riv-forge-lib roadmap](https://github.com/philippe-alfaiate/riv-forge-lib#roadmap):
+the library learns to write the feature, then the editor gets a way to make it.
+
+| Editor feature | Library item |
+|---|---|
+| [ ] Pen tool and curve handles | Curved paths |
+| [ ] State machine inputs and conditions, driven from the preview | State machine inputs and conditions |
+| [ ] Gradient editor | Gradients |
+| [ ] Import SVG as layers | SVG import |
+| [ ] Image layers | Images |
+| [ ] Bones: create, bind and animate a skeleton | Bones and skinning |
+| [ ] Clipping, masks, blend modes, feather | Clipping, masks, blend modes, feather |
+| [ ] Trim path and native dashes on strokes | Native trim path and dashes |
+| [ ] Listeners: test pointer interactions in the preview | Listeners and events |
+| [ ] Text layers | Text |
+| [ ] Constraints (IK for limbs) | Constraints |
+| [ ] Several artboards, nested artboards | Nested and multiple artboards |
+
+### Editor only
+
+- [x] Undo / redo, autosave in the browser
+- [x] Stick man example (walk generated from the planted foot)
+- [x] Published on GitHub Pages, rebuilt daily with the latest runtime
+- [ ] Duplicate, copy and paste, multi-select
+- [ ] Canvas zoom and pan
+- [ ] Onion skin on the timeline
+- [ ] Official-runtime preview side by side (shows what plays without unsigned scripts)
 
 ## Legal
 

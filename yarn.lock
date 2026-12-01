@@ -645,10 +645,10 @@ __metadata:
   languageName: node
   linkType: hard
 
-"riv-forge-lib@github:philippe-alfaiate/riv-forge-lib#v0.1.1":
-  version: 0.1.1
-  resolution: "riv-forge-lib@https://github.com/philippe-alfaiate/riv-forge-lib.git#commit=5b651330a8dc0aa2ceb87dc1b12562293e1259df"
-  checksum: 10c0/9be8efb5505359e8cb0b2e6be3d2bf7bbcdc0de96f824f73c4ecb5f1858207ee47287a5c3a14ccf1b401f90062cde747fc886ffb290a13f90c7ba88cb7f78017
+"riv-forge-lib@github:philippe-alfaiate/riv-forge-lib#v0.1.2":
+  version: 0.1.2
+  resolution: "riv-forge-lib@https://github.com/philippe-alfaiate/riv-forge-lib.git#commit=fbea03b37c9afe67b92d2d52b2eae294782ce7c7"
+  checksum: 10c0/bbee765897f61570d9b0a03316daa4539ac67705f497ebde8986253edd17ca17c66d881da0bbfcbe6eaa7a2c5da3a3fead39be51f73db9da48e1f1ff23b340bd
   languageName: node
   linkType: hard
 
@@ -658,7 +658,7 @@ __metadata:
   dependencies:
     "@rive-app/canvas": "npm:^2.55.1"
     "@sveltejs/vite-plugin-svelte": "npm:^7.3.2"
-    riv-forge-lib: "github:philippe-alfaiate/riv-forge-lib#v0.1.1"
+    riv-forge-lib: "github:philippe-alfaiate/riv-forge-lib#v0.1.2"
     svelte: "npm:^5.59.2"
     svelte-check: "npm:^4.7.8"
     typescript: "npm:~6"

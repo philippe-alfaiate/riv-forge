@@ -1,7 +1,7 @@
 <script lang="ts">
   import NumField from "./NumField.svelte";
+  import ColorField from "./ColorField.svelte";
   import { ed } from "../store.svelte.ts";
-  import { hex, argb } from "../util.ts";
   import { isDashProp, type Cap, type Join } from "riv-forge-lib";
 
   let o = $derived(ed.selectedObj);
@@ -18,7 +18,7 @@
       <label class="row"><span>Height</span><input type="number" value={ed.doc.artboard.height} onchange={(e) => ed.commit((d) => (d.artboard.height = +e.currentTarget.value || 1))} /></label>
       <label class="row">
         <span>Background</span>
-        <input type="color" value={hex(ed.doc.artboard.background ?? 0xffffffff)} onchange={(e) => ed.commit((d) => (d.artboard.background = argb(e.currentTarget.value)))} />
+        <ColorField label="Background" value={ed.doc.artboard.background ?? 0x00ffffff} onchange={(v) => ed.commit((d) => (d.artboard.background = v))} />
       </label>
       <p class="muted small">Select an object to edit it.</p>
     </div>
@@ -78,7 +78,7 @@
         <div class="inline">
           <label class="check"><input type="checkbox" checked={!!o.fill} onchange={(e) => ed.edit(o!.id, (x) => (x.fill = e.currentTarget.checked ? { color: 0xff6b8fb8 } : null))} /> On</label>
           {#if o.fill}
-            <input type="color" value={hex(o.fill.color)} onchange={(e) => ed.edit(o!.id, (x) => (x.fill = { color: argb(e.currentTarget.value) }))} />
+            <ColorField label="Fill" value={o.fill.color} onchange={(v) => ed.edit(o!.id, (x) => (x.fill = { color: v }))} />
           {/if}
         </div>
 
@@ -92,7 +92,7 @@
             /> On</label
           >
           {#if o.stroke}
-            <input type="color" value={hex(o.stroke.color)} onchange={(e) => ed.edit(o!.id, (x) => (x.stroke!.color = argb(e.currentTarget.value)))} />
+            <ColorField label="Stroke" value={o.stroke.color} onchange={(v) => ed.edit(o!.id, (x) => (x.stroke!.color = v))} />
           {/if}
         </div>
         {#if o.stroke}

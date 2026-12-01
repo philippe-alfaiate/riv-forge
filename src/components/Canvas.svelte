@@ -1,7 +1,7 @@
 <script lang="ts">
   import SceneNode from "./SceneNode.svelte";
   import { ed } from "../store.svelte.ts";
-  import { hex, svgPoint, worldMatrix } from "../util.ts";
+  import { alpha, hex, svgPoint, worldMatrix } from "../util.ts";
   import type { DocObject } from "riv-forge-lib";
 
   const PAD = 60;
@@ -87,7 +87,18 @@
     role="application"
     aria-label="Canvas"
   >
-    <rect class="board" width={ab.width} height={ab.height} fill={ab.background !== null ? hex(ab.background) : "#ffffff"} />
+    <defs>
+      <pattern id="checker" width="16" height="16" patternUnits="userSpaceOnUse">
+        <rect width="16" height="16" fill="#f4f4f4" />
+        <rect width="8" height="8" fill="#d6d6d6" />
+        <rect x="8" y="8" width="8" height="8" fill="#d6d6d6" />
+      </pattern>
+    </defs>
+    <!-- Checkerboard under the background shows transparency. -->
+    <rect class="board" width={ab.width} height={ab.height} fill="url(#checker)" />
+    {#if ab.background !== null}
+      <rect width={ab.width} height={ab.height} fill={hex(ab.background)} fill-opacity={alpha(ab.background)} />
+    {/if}
     <svg x="0" y="0" width={ab.width} height={ab.height} overflow="hidden">
       {#each roots as o (o.id)}
         <SceneNode {o} onpick={startMove} />

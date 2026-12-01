@@ -7,10 +7,11 @@
   import RivePreview from "./components/RivePreview.svelte";
   import { ed } from "./store.svelte.ts";
   import { download } from "./util.ts";
-  import { checkDoc, type Doc } from "riv-forge-lib";
+  import { checkDoc, recoverDoc, UnsupportedRiv, type Doc } from "riv-forge-lib";
   import stickman from "./examples/stickman.json";
 
   let fileInput: HTMLInputElement;
+  let rivInput: HTMLInputElement;
   let message = $state("");
 
   // Which runtime ./runtime/ holds (written by scripts/fetch-runtime.mjs).
@@ -58,6 +59,24 @@
     fileInput.value = "";
   }
 
+  /** Rebuild a project from a .riv file exported by riv-forge (best effort). */
+  async function recover(e: Event) {
+    const f = (e.currentTarget as HTMLInputElement).files?.[0];
+    if (!f) return;
+    try {
+      const { doc, notes } = recoverDoc(new Uint8Array(await f.arrayBuffer()));
+      ed.load(doc);
+      say(notes.length ? `Recovered ${f.name}, with ${notes.length} note(s): ${notes[0]}` : `Recovered the project from ${f.name}`);
+    } catch (err) {
+      say(
+        err instanceof UnsupportedRiv
+          ? `Can't recover ${f.name}: ${err.message}. Only .riv files exported by riv-forge can be recovered.`
+          : `Can't recover ${f.name}: ${err}`,
+      );
+    }
+    rivInput.value = "";
+  }
+
   function onkey(e: KeyboardEvent) {
     const t = e.target as HTMLElement;
     if (t.matches("input, select, textarea")) return;
@@ -93,6 +112,12 @@
     <button onclick={() => fileInput.click()}>Open…</button>
     <input bind:this={fileInput} type="file" accept=".json,application/json" hidden onchange={open} />
     <button onclick={saveJson}>Save JSON</button>
+    <button
+      onclick={() => rivInput.click()}
+      title="Recovery attempt: rebuild a project from a .riv file exported by riv-forge. Use it when the project JSON is lost."
+      >Recover from .riv…</button
+    >
+    <input bind:this={rivInput} type="file" accept=".riv" hidden onchange={recover} />
     <button class="primary" onclick={exportRiv} disabled={ed.problems.length > 0}>Export .riv</button>
     <span class="sep"></span>
     <button onclick={() => ed.undo()} title="Undo (Ctrl+Z)">Undo</button>

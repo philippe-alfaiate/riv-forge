@@ -68,7 +68,8 @@
   canvas {
     width: 100%;
     aspect-ratio: 1;
-    background: var(--panel-2);
+    /* checkerboard shows transparent parts of the artboard */
+    background: repeating-conic-gradient(#d6d6d6 0 25%, #f4f4f4 0 50%) 0 0 / 16px 16px;
     border-radius: 6px;
   }
   .err {
