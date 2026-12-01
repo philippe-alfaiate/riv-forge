@@ -89,16 +89,16 @@ riv-forge-lib, in both the official and the `none` runtime.
 
 | Editor feature | Library item |
 |---|---|
-| [x] Layers: groups, ellipses, rectangles, lines, polygons | Shapes |
-| [x] Canvas: select, move, rotate, edit line points | Shapes |
-| [x] Fill and stroke with opacity, background opacity | Paint, Artboards |
-| [x] Inspector with auto-key | Animation |
-| [x] Timeline: scrub, play, retime keys, easing curve editor | Animation |
-| [x] States panel: animation states, transitions | State machines |
-| [x] Dash effect on strokes (unsigned script), keyable | Scripted effects |
-| [x] Save / Open project JSON, Export `.riv` | Project documents |
-| [x] Recover from `.riv` | Recovery |
-| [x] Live preview in the latest riv-runtime-kit runtime | Tests |
+| <ul><li>[x] Layers: groups, ellipses, rectangles, lines, polygons</li></ul> | Shapes |
+| <ul><li>[x] Canvas: select, move, rotate, edit line points</li></ul> | Shapes |
+| <ul><li>[x] Fill and stroke with opacity, background opacity</li></ul> | Paint, Artboards |
+| <ul><li>[x] Inspector with auto-key</li></ul> | Animation |
+| <ul><li>[x] Timeline: scrub, play, retime keys, easing curve editor</li></ul> | Animation |
+| <ul><li>[x] States panel: animation states, transitions</li></ul> | State machines |
+| <ul><li>[x] Dash effect on strokes (unsigned script), keyable</li></ul> | Scripted effects |
+| <ul><li>[x] Save / Open project JSON, Export `.riv`</li></ul> | Project documents |
+| <ul><li>[x] Recover from `.riv`</li></ul> | Recovery |
+| <ul><li>[x] Live preview in the latest riv-runtime-kit runtime</li></ul> | Tests |
 
 ### Needs riv-forge-lib first
 
@@ -108,18 +108,18 @@ the library learns to write the feature, then the editor gets a way to make it.
 
 | Editor feature | Library item |
 |---|---|
-| [ ] Pen tool and curve handles | Curved paths |
-| [ ] State machine inputs and conditions, driven from the preview | State machine inputs and conditions |
-| [ ] Gradient editor | Gradients |
-| [ ] Import SVG as layers | SVG import |
-| [ ] Image layers | Images |
-| [ ] Bones: create, bind and animate a skeleton | Bones and skinning |
-| [ ] Clipping, masks, blend modes, feather | Clipping, masks, blend modes, feather |
-| [ ] Trim path and native dashes on strokes | Native trim path and dashes |
-| [ ] Listeners: test pointer interactions in the preview | Listeners and events |
-| [ ] Text layers | Text |
-| [ ] Constraints (IK for limbs) | Constraints |
-| [ ] Several artboards, nested artboards | Nested and multiple artboards |
+| <ul><li>[ ] Pen tool and curve handles</li></ul> | Curved paths |
+| <ul><li>[ ] State machine inputs and conditions, driven from the preview</li></ul> | State machine inputs and conditions |
+| <ul><li>[ ] Gradient editor</li></ul> | Gradients |
+| <ul><li>[ ] Import SVG as layers</li></ul> | SVG import |
+| <ul><li>[ ] Image layers</li></ul> | Images |
+| <ul><li>[ ] Bones: create, bind and animate a skeleton</li></ul> | Bones and skinning |
+| <ul><li>[ ] Clipping, masks, blend modes, feather</li></ul> | Clipping, masks, blend modes, feather |
+| <ul><li>[ ] Trim path and native dashes on strokes</li></ul> | Native trim path and dashes |
+| <ul><li>[ ] Listeners: test pointer interactions in the preview</li></ul> | Listeners and events |
+| <ul><li>[ ] Text layers</li></ul> | Text |
+| <ul><li>[ ] Constraints (IK for limbs)</li></ul> | Constraints |
+| <ul><li>[ ] Several artboards, nested artboards</li></ul> | Nested and multiple artboards |
 
 ### Editor only
 
